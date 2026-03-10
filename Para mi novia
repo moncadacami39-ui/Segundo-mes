@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otro Mes Contigo ❤️</title>
+    <style>
+        :root {
+            --negro-puro: #000000;
+            --negro-suave: #1a1a1a;
+            --blanco: #ffffff;
+            --gris-claro: #f4f4f4;
+            --dorado-tenue: #c5a059; /* Opcional para un toque de lujo */
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Times New Roman', serif; /* Toque elegante clásico */
+            background-color: var(--blanco);
+            color: var(--negro-puro);
+            margin: 0;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* Pantalla de Inicio / Login */
+        #login-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--negro-puro);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            color: var(--blanco);
+            transition: transform 0.8s ease-in-out;
+        }
+
+        #login-screen input {
+            padding: 10px;
+            border: none;
+            border-bottom: 1px solid var(--blanco);
+            background: transparent;
+            color: white;
+            text-align: center;
+            font-size: 1.2rem;
+            outline: none;
+            margin-top: 20px;
+        }
+
+        /* Menú Lateral */
+        nav {
+            width: 260px;
+            background: var(--negro-puro);
+            color: var(--blanco);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 20px;
+            position: fixed;
+            border-right: 1px solid var(--negro-suave);
+        }
+
+        nav h2 { 
+            font-weight: 300; 
+            letter-spacing: 3px; 
+            text-transform: uppercase;
+            font-size: 1rem;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px;
+            margin: 8px 0;
+            color: var(--blanco);
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: 0.4s;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        nav button:hover {
+            background: var(--blanco);
+            color: var(--negro-puro);
+        }
+
+        /* Contenedor Principal */
+        main {
+            margin-left: 260px;
+            padding: 60px;
+            width: calc(100% - 260px);
+            min-height: 100vh;
+        }
+
+        .section { display: none; animation: fadeIn 1s; }
+        .active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-weight: 300; font-size: 3rem; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+        .card {
+            background: var(--blanco);
+            padding: 40px;
+            border: 1px solid #eee;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Estilo para las imágenes de canciones */
+        .song-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: grayscale(100%); /* Efecto Blanco y Negro */
+            margin-bottom: 15px;
+            transition: 0.5s;
+        }
+        .song-img:hover { filter: grayscale(0%); }
+
+        .edit-btn {
+            background: none;
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            float: right;
+        }
+
+        .edit-btn:hover { background: var(--negro-puro); color: white; }
+
+    </style>
+</head>
+<body>
+
+<div id="login-screen">
+    <h2 style="letter-spacing: 5px;">BIENVENIDA</h2>
+    <input type="password" id="passInput" placeholder="Contraseña..." onkeypress="checkPass(event)">
+    <p style="font-size: 0.7rem; margin-top: 20px; opacity: 0.5;">Presiona Enter</p>
+</div>
+
+<nav>
+    <h2>Otro Mes Contigo</h2>
+    <button onclick="showSection('comienzo')">Inicio</button>
+    <button onclick="showSection('poemas')">Poemas</button>
+    <button onclick="showSection('canciones')">Canciones</button>
+    <button onclick="showSection('extra')">Nuestro Espacio</button>
+</nav>
+
+<main>
+    <div id="comienzo" class="section active">
+        <h1>Para mi vida...</h1>
+        <div class="card">
+            <p style="font-size: 1.8rem; font-style: italic; line-height: 1.8;">
+                "Gracias por este segundo mes mi vida, me haces sentir feliz y querida, espero sean muchos más."
+            </p>
+            <p style="text-align: right; letter-spacing: 2px;">— Siempre tuya.</p>
+        </div>
+    </div>
+
+    <div id="poemas" class="section">
+        <h1>Nuestros Poemas</h1>
+        <div class="grid" id="grid-poemas"></div>
+    </div>
+
+    <div id="canciones" class="section">
+        <h1>Nuestra Playlist</h1>
+        <div class="grid" id="grid-canciones"></div>
+    </div>
+
+    <div id="extra" class="section">
+        <h1>Nuestro Espacio</h1>
+        <div class="card">
+            <button class="edit-btn" onclick="editContent('extra-text')">Editar Texto</button>
+            <div id="extra-text-display" style="white-space: pre-wrap; font-size: 1.2rem;">Este es un rincón solo para nosotros...</div>
+        </div>
+    </div>
+</main>
+
+<script>
+    const PASS = "keniaoss";
+
+    // Manejo de Contraseña
+    function checkPass(e) {
+        if (e.key === "Enter") {
+            if (document.getElementById('passInput').value === PASS) {
+                document.getElementById('login-screen').style.transform = "translateY(-100%)";
+            } else {
+                alert("Clave incorrecta");
+            }
+        }
+    }
+
+    // Navegación
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    // Editar contenido
+    function editContent(key, isImage = false) {
+        const password = prompt("Clave de acceso:");
+        if (password === PASS) {
+            const promptMsg = isImage ? "Pega el enlace (URL) de la imagen:" : "Escribe el nuevo contenido:";
+            const currentText = localStorage.getItem(key) || "";
+            const newText = prompt(promptMsg, currentText);
+            if (newText !== null) {
+                localStorage.setItem(key, newText);
+                location.reload();
+            }
+        }
+    }
+
+    // Cargar Poemas
+    const poemasContainer = document.getElementById('grid-poemas');
+    for (let i = 1; i <= 6; i++) {
+        const content = localStorage.getItem('poema-' + i) || "Haz clic en editar para escribir un poema...";
+        poemasContainer.innerHTML += `
+            <div class="card">
+                <button class="edit-btn" onclick="editContent('poema-${i}')">Editar</button>
+                <h3 style="font-weight: 300;">Fragmento ${i}</h3>
+                <p style="line-height: 1.6;">${content}</p>
+            </div>
+        `;
+    }
+
+    // Cargar Canciones con Imagen
+    const cancionesContainer = document.getElementById('grid-canciones');
+    for (let i = 1; i <= 4; i++) {
+        const title = localStorage.getItem('cancion-titulo-' + i) || "Título de la canción";
+        const img = localStorage.getItem('cancion-img-' + i) || "https://via.placeholder.com/300?text=Sube+tu+Foto";
+        
+        cancionesContainer.innerHTML += `
+            <div class="card" style="padding: 20px;">
+                <img src="${img}" class="song-img" alt="Foto">
+                <button class="edit-btn" onclick="editContent('cancion-titulo-${i}')">Editar Título</button>
+                <button class="edit-btn" onclick="editContent('cancion-img-${i}', true)" style="margin-right: 5px;">Imagen</button>
+                <h3 style="font-weight: 400; margin-top: 15px;">${title}</h3>
+            </div>
+        `;
+    }
+
+    // Cargar Extra
+    document.getElementById('extra-text-display').innerText = localStorage.getItem('extra-text') || "Escribe algo aquí...";
+
+</script>
+
+</body>
+</html>
